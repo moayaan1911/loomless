@@ -17,212 +17,182 @@ Let’s connect and build something epic! Find me at [moayaan.com](https://moaya
 
 ---
 
-# 🎬 LoomLess
-
 <div align="center">
 
-<img src="./assets/loomless-icon.png" alt="LoomLess Logo" width="120" height="120">
+<img src="./assets/loomless-icon.png" alt="LoomLess icon" width="110" height="110">
 
-### **Privacy-First Screen Recording Suite**
+### **LoomLess**
 
-**YOUR VIDEO NEVER LEAVES YOUR DEVICE**
+**Record anything. Keep everything.**
 
-[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install_Now-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://chromewebstore.google.com/detail/loomless/hpblkhdjmbiokmnemdmccpppjeoddecj)
-[![Peerlist](https://img.shields.io/badge/Peerlist-Launchpad-00D5FF?style=for-the-badge&logo=peerlist&logoColor=white)](https://peerlist.io/ayaaneth/project/loomless--screen-recorder-for-mac--chrome)
-[![Website](https://img.shields.io/badge/Website-loomless.fun-ff6b35?style=for-the-badge&logo=google-chrome&logoColor=white)](https://loomless.fun)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
-[![Support](https://img.shields.io/badge/Support_My_Work-💜_Donate-ff69b4?style=for-the-badge)](https://moayaan.com/donate)
+A privacy-first screen recorder that lives in Chrome. Capture, annotate, edit and export
+on your own machine. No account, no upload, no watermark, no time limit.
 
-<br/>
+[![Chrome Web Store](https://img.shields.io/badge/Add_to_Chrome-Free-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/loomless/hpblkhdjmbiokmnemdmccpppjeoddecj)
+[![Website](https://img.shields.io/badge/loomless.fun-Live-4b45e8?style=for-the-badge&logo=vercel&logoColor=white)](https://loomless.fun)
+[![Peerlist](https://img.shields.io/badge/Peerlist-Launchpad-00AA45?style=for-the-badge&logo=peerlist&logoColor=white)](https://peerlist.io/ayaaneth/project/loomless--screen-recorder-for-mac--chrome)
+[![Donate](https://img.shields.io/badge/Support-Donate-ff69b4?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://moayaan.com/donate)
 
-**🚫 No Sign-up** &nbsp;•&nbsp; **💳 No Payment** &nbsp;•&nbsp; **☁️ No Cloud** &nbsp;•&nbsp; **🕵️ No Tracking**
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Vanilla-JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Local only](https://img.shields.io/badge/100%25-local-6a9bcc?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-788c5d?style=flat-square)
 
----
+**🚫 No sign-up** &nbsp;•&nbsp; **💳 No payment** &nbsp;•&nbsp; **☁️ No cloud** &nbsp;•&nbsp; **🕵️ No tracking** &nbsp;•&nbsp; **🎞️ No watermark**
 
-[📖 Description](#-description) &nbsp;•&nbsp; [✨ Features](#-features) &nbsp;•&nbsp; [📸 Screenshots](#-screenshots) &nbsp;•&nbsp; [🚀 Installation](#-installation) &nbsp;•&nbsp; [🎯 How to Use](#-how-to-use) &nbsp;•&nbsp; [🛠️ Tech Stack](#️-tech-stack) &nbsp;•&nbsp; [💜 Support](#-support-my-work)
-
----
+[⚡ What it does](#-what-loomless-does) &nbsp;•&nbsp; [✨ Features](#-features) &nbsp;•&nbsp; [📸 Screenshots](#-screenshots) &nbsp;•&nbsp; [🚀 Install](#-installation) &nbsp;•&nbsp; [🎯 How it works](#-how-a-recording-goes) &nbsp;•&nbsp; [🗺️ Roadmap](#️-roadmap) &nbsp;•&nbsp; [❓ FAQ](#-faq)
 
 </div>
 
-## 📖 Description
+<a href="https://loomless.fun">
+  <img src="./website/public/opt/studio-1.webp" alt="LoomLess Studio recording modes for screen, window and tab capture" width="100%" />
+</a>
 
-<div align="center">
-
-### 🎥 **Privacy-First Screen Recording Studio**
-
-</div>
-
-**LoomLess** is a privacy-first screen recording suite with a **macOS desktop app**, **Chrome extensions** (Studio + Downloader), and **landing page** built around one simple idea: **YOUR VIDEO NEVER LEAVES YOUR DEVICE**.
-
-Today, the public shipping state is:
-
-- **macOS desktop app (v1.0.0):** native desktop recording with camera overlay, trim, crop, speed controls, and MP4 export.
-- **Chrome extension (Studio):** local-first browser recording flow with the full edit/export experience.
-- **Chrome extension (Downloader):** download media from X/Twitter and Reddit without watermarks.
-
-Whether you want a lightweight recorder, a clean browser editing flow, or a local-first alternative to cloud-heavy tools, LoomLess keeps the experience fast, simple, and fully under your control.
-
-Visit **[loomless.fun](https://loomless.fun)** for updates and public release info.
-
-### 🤔 Why LoomLess?
-
-| ❌ Other Tools           | ✅ LoomLess                                   |
-| ------------------------ | --------------------------------------------- |
-| Require account creation | **Works instantly** - no sign-up              |
-| Monthly subscriptions    | **Forever free** - no hidden costs            |
-| Upload to cloud servers  | **100% local** - files stay on YOUR device    |
-| Track your usage         | **Zero tracking** - we don't collect ANY data |
-| Bloated with features    | **Clean & focused** - just what you need      |
-| Watermarks on free tier  | **No watermarks** - ever                      |
-
-### 💡 Perfect For
-
-<table>
-<tr>
-<td align="center">👨‍💻<br/><b>Developers</b><br/>Bug reports & demos</td>
-<td align="center">👨‍🏫<br/><b>Educators</b><br/>Tutorials & lessons</td>
-<td align="center">👨‍💼<br/><b>Professionals</b><br/>Presentations & feedback</td>
-<td align="center">🎮<br/><b>Creators</b><br/>Gameplay & content</td>
-</tr>
-</table>
-
-### 🔒 Privacy Promise
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│  📍 Your recordings NEVER leave your device                 │
-│  🚫 We collect ZERO data about you                          │
-│  🔐 No accounts = No data to breach                         │
-│  💾 Everything processed locally in your browser            │
-│  🛡️  Open source = Full transparency                        │
-└─────────────────────────────────────────────────────────────┘
-```
+<p align="center"><b>▶ <a href="./website/public/opt/demo.mp4">Watch the 12 second tour</a></b> &nbsp;·&nbsp; recorder, annotation toolbar, editor, export</p>
 
 ---
 
-## 📌 Current Product Status
+## ⚡ What LoomLess does
 
-| Surface | Status | What Ships Right Now |
-| ------- | ------ | -------------------- |
-| 🖥️ **macOS Desktop App** | **v1.0.0** | Full recording flow with camera overlay, trim, crop, speed controls, and MP4 export |
-| 🌐 **Chrome Extension (Studio)** | **Stable** | Screen recording plus the local edit/export workflow inside the browser |
-| 🧩 **Chrome Extension (Downloader)** | **Stable** | Download media from X/Twitter and Reddit without watermarks |
-| 🌍 **Landing Page** | **Live** | Product site at [loomless.fun](https://loomless.fun) — Next.js, responsive, dark/light mode |
+LoomLess is a **Chrome screen recorder** with an editor built into the same tab as your recording.
+
+|  | |
+| :--- | :--- |
+| 🖥️ **Captures anything Chrome can see** | Your whole screen, one application window, or a single browser tab |
+| 🎙️ **Adds a face and a voice** | Webcam bubble you can drag anywhere before you hit record, plus microphone |
+| ✏️ **Lets you draw on the live page** | Pen, arrow, rectangle, highlight, text and eraser while the recording keeps running |
+| 🎛️ **Keeps controls within reach** | Floating pause, resume and stop that follow you across tabs |
+| ✂️ **Edits locally** | Trim the start and end, crop to a rectangle, set speed from 0.5x to 2x |
+| 💾 **Hands you a file** | WebM or MP4 written straight to your own disk, no upload step anywhere |
+
+> **The whole point:** the recording never leaves your device. There is no LoomLess server to
+> upload to, no account to create and no analytics script watching what you do.
+
+---
+
+## 🆚 Why local-first
+
+| Cloud recorders | LoomLess |
+| :--- | :--- |
+| Sign up, then verify your email | Open the extension and record |
+| Monthly subscription for longer clips | Free, no tiers, no card |
+| Your file is uploaded before you can share it | The file is written to your disk |
+| Watermark on the free plan | No watermark, ever |
+| Usage tracked against your account | No accounts, so nothing to track |
+| Recording limits and storage caps | No length or size cap from us |
+| Editing happens on someone else's machine | Trim, crop and speed are all in the browser |
+
+---
+
+## 📌 Product status
+
+| Surface | Status | What ships today |
+| :--- | :--- | :--- |
+| 🌐 **Chrome extension (Studio)** | ✅ **Stable, v5.0.0** | Recording, live annotation, floating controls, editor, local export |
+| 🌍 **Landing page** | ✅ **Live** | [loomless.fun](https://loomless.fun), built with Next.js 16 |
+| 🖥️ **macOS desktop app** | ⚠️ **Legacy, not maintained** | v1.0.0 stays in `desktop-app/` and Releases for reference only. No builds, no support, no fixes. Everything new ships in the extension. |
 
 ---
 
 ## ✨ Features
 
-<div align="center">
+<details open>
+<summary><b>🎥 Capture</b></summary>
 
-### 🖥️ **macOS Desktop App (v1.0.0)**
+<br/>
 
-</div>
+| Feature | Description |
+| :--- | :--- |
+| 🖥️ **Screen, window or tab** | Pick the whole screen, a single application window, or one browser tab |
+| 🎙️ **Microphone** | Narrate while you record, recorded with the screen track |
+| 📷 **Camera overlay** | A draggable webcam bubble composited over the capture |
+| 🎭 **No double capture** | Screens, windows and tabs are mutually exclusive, so nothing is duplicated |
+| ⏸️ **Pause and resume** | Stop recording without ending the session or losing the file |
 
-| Feature                    | Description                                              |
-| -------------------------- | -------------------------------------------------------- |
-| 🖱️ **One-Click Recording** | Start recording instantly with a single click            |
-| 🖥️ **Flexible Capture**    | Record entire screen, specific window, or browser tab    |
-| 🎛️ **Floating Controls**   | Pause, resume, and stop during recording                 |
-| 🔊 **Audio Support**       | Record local audio in the currently shipped tested flow  |
-| 🎙️ **Microphone Support**  | Record your voice narration simultaneously               |
-| 📷 **Camera Overlay**      | Floating camera window that stays on top across all apps |
-| ✂️ **Trim & Crop**         | Built-in trim controls and free-form crop                |
-| ⚡ **Speed Control**       | 0.5x to 2x playback speed presets                       |
-| ⬇️ **Native MP4 Export**   | Hardware-accelerated MP4 export via AVFoundation         |
-| 🎯 **High Quality**        | Crystal clear recordings at native resolution            |
-| ⚡ **Lightweight**         | Minimal UI focused on the recording flow                 |
+</details>
 
-<div align="center">
+<details open>
+<summary><b>✏️ Annotate while recording</b></summary>
 
-### 🌐 **Chrome Extension (Studio)**
+<br/>
 
-</div>
+| Tool | Use it for |
+| :--- | :--- |
+| 🖊️ **Pen** | Freehand circles and underlines |
+| ➡️ **Arrow** | Point at the exact control you mean |
+| ⬛ **Rectangle** | Box a region or a value |
+| 🖍️ **Highlight** | Draw attention without covering the text |
+| 🅰️ **Text** | Type a note straight onto the page |
+| 🧽 **Eraser** | Take a stroke back |
 
-| Feature                   | Description                                                 |
-| ------------------------- | ----------------------------------------------------------- |
-| 📷 **Camera Overlay**     | Show your webcam feed as a draggable circle over the screen |
-| 🖱️ **Drag to Reposition** | Move the camera bubble anywhere on screen before recording  |
-| 🎭 **Smart Compositing**  | Automatically handles all capture modes without duplication |
-| 🔇 **Mic + Cam Combo**    | Record screen, webcam, and microphone all at once           |
+</details>
 
-<div align="center">
+<details open>
+<summary><b>🎛️ Floating controls</b></summary>
 
-### 🧩 **Chrome Extension (Downloader)**
+<br/>
 
-</div>
+| Feature | Description |
+| :--- | :--- |
+| ⏯️ **Pause / resume** | Control the recording without leaving the page you are demoing |
+| ⏹️ **Stop** | End the recording from the floating bar |
+| 🌐 **Follows you across tabs** | The bar stays available as you keep presenting |
+| 🖱️ **Drag to reposition** | Put it wherever it does not cover your content |
 
-| Feature                   | Description                                                 |
-| ------------------------- | ----------------------------------------------------------- |
-| 🐦 **X / Twitter Media**  | Download videos and images without watermarks             |
-| 🔴 **Reddit Media**       | Save videos and images from Reddit posts                    |
-| 📋 **One-Click Copy**     | Copy media URLs to clipboard instantly                    |
-| 💾 **Direct Download**    | Save files locally with original quality                  |
+</details>
 
-<div align="center">
+<details open>
+<summary><b>🎞️ Editor and export</b></summary>
 
-### 🎛️ **Floating Recording Control**
+<br/>
 
-</div>
+| Feature | Description |
+| :--- | :--- |
+| ✂️ **Trim** | Cut the dead air from the start and the end |
+| 🎯 **Crop** | Select a rectangle and keep the focus on it |
+| ⚡ **Speed** | 0.5x to 2x playback for walkthroughs |
+| 👁️ **Live preview** | See the edit before you commit to it |
+| 📦 **WebM or MP4** | Export the container you need |
+| 💾 **Local processing** | Every step runs in the browser, none of it on a server |
 
-| Feature                      | Description                                                       |
-| ---------------------------- | ----------------------------------------------------------------- |
-| ⏯️ **Pause / Resume Toggle** | Control your recording without returning to the dashboard         |
-| ⏹️ **Quick Stop Control**    | Stop the recording instantly from the floating control            |
-| 🌐 **Cross-Page Presence**   | Control follows across browser pages while you continue recording |
-| 🖱️ **Drag to Reposition**    | Move the floating control anywhere that feels comfortable         |
+</details>
 
-<div align="center">
+<details>
+<summary><b>🛡️ Privacy and security</b></summary>
 
-### 🎞️ **Built-in Video Editor (Chrome Extension Flow)**
+<br/>
 
-</div>
+| Feature | Description |
+| :--- | :--- |
+| 🚫 **No account** | Nothing to register, nothing to confirm |
+| ☁️ **No cloud** | Recordings are saved to your device and nowhere else |
+| 🕵️ **No analytics** | No telemetry, no cookies for tracking, no browsing history |
+| 🔓 **Open source** | You can read the code you are trusting |
+| 💰 **No premium tier** | Every feature is free |
 
-| Feature                 | Description                                           |
-| ----------------------- | ----------------------------------------------------- |
-| ✂️ **Smart Trimming**   | Cut unwanted portions from start and end              |
-| 🎯 **Free-Form Crop**   | Select any rectangular area to focus on               |
-| ⚡ **Speed Control**    | Adjust playback speed from 0.5x to 2x                 |
-| 📦 **Export Formats**   | Save as WebM or MP4                                   |
-| 👁️ **Live Preview**     | See your edits in real-time before exporting          |
-| 💾 **Local Processing** | All editing stays on-device with no cloud dependency  |
-
-<div align="center">
-
-### 🛡️ **Privacy & Security**
-
-</div>
-
-| Feature                    | Description                              |
-| -------------------------- | ---------------------------------------- |
-| 🚫 **No Account Required** | Use immediately - zero registration      |
-| ☁️ **No Cloud Storage**    | Recordings saved directly to your device |
-| 🕵️ **No Analytics**        | We don't track anything you do           |
-| 🔓 **Open Source**         | Fully transparent codebase               |
-| 💰 **No Premium Tier**     | All features free, forever               |
+</details>
 
 ---
 
 ## 📸 Screenshots
 
-### macOS Desktop App
+| Capture modes | Floating controls and annotation |
+| :---: | :---: |
+| <img src="./website/public/opt/studio-1.webp" alt="LoomLess Studio recording modes for screen, window and tab capture" width="100%" /> | <img src="./website/public/opt/studio-2.webp" alt="Floating recording controls and the annotation toolbar drawn over a live page" width="100%" /> |
 
-| Home | Recording |
-| ---- | --------- |
-| <img src="./assets/desktop-app-home.png" alt="LoomLess desktop app home screen" width="100%" /> | <img src="./assets/desktop-app-recording.png" alt="LoomLess desktop app active recording view" width="100%" /> |
+| Built-in editor | Studio |
+| :---: | :---: |
+| <img src="./website/public/opt/studio-3.webp" alt="LoomLess built-in editor with trim, crop and speed controls" width="100%" /> | <img src="./website/public/opt/studio-4.webp" alt="LoomLess Studio interface" width="100%" /> |
 
-> Note: screenshots reflect the v1.0.0 macOS desktop app with the full recording and editing flow.
-
-### Studio Extension
-
-_Screenshots coming soon after the extension release is finalized._
+> Every screenshot above is a file in this repo, so they render straight from GitHub.
 
 ---
 
 ## 🚀 Installation
 
-### 📦 Option 1: Chrome Extension (Studio)
+### 📦 Option 1: Chrome extension (recommended)
 
 <div align="center">
 
@@ -230,51 +200,10 @@ _Screenshots coming soon after the extension release is finalized._
 
 </div>
 
-Just click the button above and hit **"Add to Chrome"** — that's it! 🎉
+Click the button, hit **"Add to Chrome"**, pin it, and you are recording. 🎉
+Want to read about it first? **[loomless.fun](https://loomless.fun)** has the details, the FAQ and the privacy policy.
 
-Or visit **[loomless.fun](https://loomless.fun)** to learn more before installing.
-
-### 🧩 Option 2: Chrome Extension (Downloader)
-
-<div align="center">
-
-[![Install Downloader](https://img.shields.io/badge/Install_Downloader-Chrome_Web_Store-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://chromewebstore.google.com/detail/loomless-downloader/oghfagmhgdinagefagjpamiggcofjmii)
-
-</div>
-
-Download media from X/Twitter and Reddit without watermarks.
-
-### 🖥️ Option 3: macOS Desktop App
-
-Download the latest **v1.0.0** from:
-
-- **Website:** [loomless.fun](https://loomless.fun)
-- **GitHub Releases:** [v1.0.0](https://github.com/moayaan1911/loomless/releases/latest)
-
-What to expect from the current Mac build:
-
-- floating camera overlay that stays on top across all apps
-- built-in trim, crop, and speed controls
-- native hardware-accelerated MP4 export
-- global shortcuts and tray controls
-
-For local development:
-
-```bash
-cd desktop-app
-npm install
-npm run tauri dev
-```
-
-For production builds:
-
-```bash
-cd desktop-app
-bash sidecar/build.sh
-npm run tauri build
-```
-
-### 🛠️ Option 4: Manual Extension Installation (For Developers)
+### 🛠️ Option 2: Manual Extension Installation (For Developers)
 
 <details>
 <summary><b>Click to expand installation steps</b></summary>
@@ -314,101 +243,71 @@ Click puzzle icon 🧩 → Pin LoomLess 📌
 
 </details>
 
----
+### 🖥️ Desktop app (macOS): not maintained
 
-## 🎯 How to Use
-
-<div align="center">
-
-### 📹 **Recording Flow**
-
-</div>
-
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                                                                  │
-│   1️⃣  Click LoomLess icon in toolbar                             │
-│                    ↓                                             │
-│   2️⃣  Choose recording mode:                                     │
-│       • 🖥️  Screen only                                          │
-│       • 🎙️  Screen + Mic                                         │
-│       • 📷  Screen + Camera                                       │
-│       • 🎙️📷 Screen + Mic + Camera                               │
-│                    ↓                                             │
-│   3️⃣  (Optional) Drag camera bubble to desired position          │
-│                    ↓                                             │
-│   4️⃣  Click "Start Recording" & choose capture source:           │
-│       • 🖥️  Entire Screen                                        │
-│       • 🪟  Application Window                                    │
-│       • 🌐  Browser Tab                                           │
-│                    ↓                                             │
-│   5️⃣  Record your content                                        │
-│                    ↓                                             │
-│   6️⃣  Click "Stop Recording" when done                           │
-│                    ↓                                             │
-│   7️⃣  Edit in built-in editor (optional)                         │
-│       • ✂️  Trim start/end                                        │
-│       • 🎯  Crop to focus area                                    │
-│       • ⚡  Adjust playback speed                                 │
-│                    ↓                                             │
-│   8️⃣  Download your video! 🎉                                    │
-│                                                                  │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-<div align="center">
-
-### ⌨️ **Pro Tips**
-
-</div>
-
-| Tip                       | Description                                           |
-| ------------------------- | ----------------------------------------------------- |
-| 📌 **Pin the extension**  | Right-click extension icon → Pin for quick access     |
-| 📷 **Position cam first** | Drag the camera bubble before hitting Start Recording |
-| 🎯 **Use tab recording**  | For best quality when recording browser content       |
-| ✂️ **Trim first**         | Remove mistakes before cropping                       |
-| ⚡ **Speed up tutorials** | Use 1.5x or 2x for faster walkthroughs                |
-| 📦 **Choose MP4**         | For better compatibility across devices               |
+The macOS desktop app is no longer developed, built, or supported. The v1.0.0 build is still in this repo under `desktop-app/` and in GitHub Releases for anyone who wants to read or run it, but it receives no updates. New work goes into the Chrome extension only.
 
 ---
 
-## 🛠️ Tech Stack
+## 🎯 How a recording goes
 
-<div align="center">
+```
+1.  Click the LoomLess icon in the toolbar
+2.  Pick what to record:  whole screen | application window | browser tab
+3.  Add a face and a voice if you want them:  camera bubble, microphone
+4.  Drag the camera bubble where it will not cover anything
+5.  Hit start, then demo your thing
+6.  Draw on the page while it records:  pen, arrow, rectangle, highlight, text
+7.  Pause, resume or stop from the floating bar, which follows you across tabs
+8.  Trim, crop and set the speed in the editor
+9.  Export WebM or MP4 straight to your disk
+```
 
-| Technology                                                                                                              | Purpose                         |
-| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black) | Core recorder/editor logic      |
-| ![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=flat-square&logo=css3&logoColor=white)                   | UI styling                      |
-| ![Tauri](https://img.shields.io/badge/Tauri-v2-24C8D8?style=flat-square&logo=tauri&logoColor=white)                     | Desktop app shell               |
-| ![Rust](https://img.shields.io/badge/Rust-Backend-000000?style=flat-square&logo=rust&logoColor=white)                   | Tauri backend                   |
-| ![Swift](https://img.shields.io/badge/Swift-Sidecar-FA7343?style=flat-square&logo=swift&logoColor=white)                | Native macOS camera overlay     |
-| ![Chrome](https://img.shields.io/badge/Chrome-Manifest_V3-4285F4?style=flat-square&logo=google-chrome&logoColor=white)  | Extension platform              |
-| ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)                | Landing page (loomless.fun)     |
-| ![MediaRecorder](https://img.shields.io/badge/API-MediaRecorder-FF6B6B?style=flat-square)                               | Screen and audio capture        |
-| ![Canvas](https://img.shields.io/badge/API-Canvas-9B59B6?style=flat-square)                                             | Overlay compositing and export  |
-| ![getUserMedia](https://img.shields.io/badge/API-getUserMedia-27AE60?style=flat-square)                                 | Webcam and microphone access    |
+| Pro tip | Why |
+| :--- | :--- |
+| 📌 **Pin the extension** | One click instead of two, every time |
+| 📷 **Position the bubble first** | Moving it mid-recording is not possible |
+| 🌐 **Record the tab, not the screen** | Sharpest result for browser content, and no desktop clutter |
+| ✂️ **Trim before you crop** | Cheaper to judge the cut on the full frame |
+| ⚡ **1.5x for walkthroughs** | Reviews and demos land better when they move |
+| 📦 **MP4 for sharing** | Plays anywhere, including chat apps that reject WebM |
 
-</div>
+---
 
-### 📁 Project Structure
+## 🧱 Built with
+
+| Layer | What it is |
+| :--- | :--- |
+| ![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4?style=flat-square&logo=googlechrome&logoColor=white) | Extension platform |
+| ![JavaScript](https://img.shields.io/badge/Vanilla-JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=flat-square&logo=css3&logoColor=white) | Recorder, editor and overlay, no framework in the extension |
+| ![MediaRecorder](https://img.shields.io/badge/API-MediaRecorder-FF6B6B?style=flat-square) | Screen and audio capture |
+| ![getUserMedia](https://img.shields.io/badge/API-getUserMedia-27AE60?style=flat-square) | Camera and microphone access |
+| ![Canvas](https://img.shields.io/badge/API-Canvas-9B59B6?style=flat-square) | Webcam compositing, annotation surface and export |
+| ![Chrome Storage](https://img.shields.io/badge/API-chrome.storage-4285F4?style=flat-square) | Local settings, cached locally only |
+| ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) | Landing page at [loomless.fun](https://loomless.fun) |
+| ![WebGL](https://img.shields.io/badge/WebGL-Custom_shader-990000?style=flat-square&logo=webgl&logoColor=white) | The animated aperture background on the site, drawn by hand |
+| ![Tauri](https://img.shields.io/badge/Tauri-v2-24C8D8?style=flat-square&logo=tauri&logoColor=white) ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white) | Legacy desktop app only, not maintained |
+
+### 📁 Project structure
 
 ```
 loomless/
 ├── 📂 assets/             # README images and shared media
-├── 📂 desktop-app/        # Tauri macOS desktop app
-│   ├── 📂 src/            # Recorder/editor frontend
-│   ├── 📂 src-tauri/      # Rust backend and app bundle config
-│   └── 📂 sidecar/        # Swift camera overlay binary
-├── 📂 studio-extension/   # Chrome extension (Studio — recorder + editor)
-│   ├── 📂 popup/          # Extension popup UI
-│   ├── 📂 recorder/       # Recording and editing surface
+├── 📂 studio-extension/   # Chrome extension (the shipping product)
+│   ├── 📂 popup/          # Toolbar popup
+│   ├── 📂 recorder/       # Recording surface, annotation overlay and editor
+│   ├── 📂 icons/          # Extension icons
 │   ├── background.js      # Service worker
-│   └── manifest.json      # Extension manifest
+│   └── manifest.json      # Manifest V3
 ├── 📂 website/            # Landing page (loomless.fun)
-│   ├── 📂 app/            # Next.js app router pages
-│   └── 📂 public/         # Static assets
+│   ├── 📂 app/            # Next.js App Router routes, robots, sitemap, llms.txt
+│   ├── 📂 components/     # Nav, footer, JSON-LD, WebGL background
+│   ├── 📂 lib/            # Site metadata and FAQ content
+│   └── 📂 public/         # Icons, optimised images and the demo clip
+├── 📂 desktop-app/        # Legacy Tauri macOS app (not maintained)
+│   ├── 📂 src/            # Recorder/editor frontend
+│   ├── 📂 src-tauri/      # Rust backend and bundle config
+│   └── 📂 sidecar/        # Swift camera overlay binary
 ├── 📄 README.md
 └── 📄 LICENSE
 ```
@@ -417,67 +316,91 @@ loomless/
 
 ## 🗺️ Roadmap
 
-<div align="center">
+| Status | Feature |
+| :---: | :--- |
+| ✅ | Screen, window and tab recording |
+| ✅ | Microphone and camera bubble |
+| ✅ | Floating pause, resume and stop controls |
+| ✅ | Live annotation: pen, arrow, rectangle, highlight, text, eraser |
+| ✅ | Editor: trim, crop, 0.5x to 2x speed |
+| ✅ | WebM and MP4 export, all local |
+| ✅ | Privacy-first landing page with FAQ and policy |
+| ⚠️ | macOS desktop app (legacy, no longer maintained) |
+| 🚧 | Keyboard shortcuts for start, pause and stop |
+| 🚧 | GIF export for short clips |
+| 🚧 | Firefox build |
 
-| Status | Feature                           |
-| ------ | --------------------------------- |
-| ✅     | Screen, window, and tab recording |
-| ✅     | Built-in video editor             |
-| ✅     | Trim, crop, and speed adjustment  |
-| ✅     | WebM and MP4 export               |
-| ✅     | Webcam overlay support            |
-| ✅     | Microphone recording              |
-| ✅     | Floating controls                 |
-| ✅     | Dark/Light/System theme           |
-| ✅     | Camera overlay with drag position |
-| ✅     | Screen + Mic/Cam modes           |
-| ✅     | macOS desktop app                |
-| ✅     | X / Reddit media downloader      |
-| ✅     | Responsive landing page          |
-| ✅     | 100% local, privacy-first        |
-| ✅     | No sign-up, forever free         |
+---
 
-</div>
+## ❓ FAQ
+
+<details>
+<summary><b>Is my recording uploaded anywhere?</b></summary>
+
+<br/>
+
+No. Capture, editing and export all run inside the browser, and the file is written straight
+to your disk with Chrome's own downloader. There is no LoomLess server involved.
+
+</details>
+
+<details>
+<summary><b>Is there a time limit or a watermark?</b></summary>
+
+<br/>
+
+No length cap, no file size cap from us, and no watermark. What you record is what you get.
+
+</details>
+
+<details>
+<summary><b>Do I need an account?</b></summary>
+
+<br/>
+
+No account, no email, no sign-in. Install it, click the icon, record.
+
+</details>
+
+<details>
+<summary><b>What does the extension ask permission for?</b></summary>
+
+<br/>
+
+Only what the flow needs: open the recorder, show floating controls over the page you are
+recording, and save your file. The exact list is in the
+[privacy policy](https://loomless.fun/loomless-studio-privacy-policy).
+
+</details>
+
+More answers: **[loomless.fun/faq](https://loomless.fun/faq)**
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how you can help:
+Contributions are welcome.
 
-1. 🍴 **Fork** the repository
-2. 🌿 **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. 💾 **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. 📤 **Push** to the branch (`git push origin feature/amazing-feature`)
-5. 🔃 **Open** a Pull Request
+1. 🍴 Fork the repository
+2. 🌿 Create a branch (`git checkout -b feature/amazing-feature`)
+3. 💾 Commit your changes (`git commit -m 'Add amazing feature'`)
+4. 📤 Push to the branch (`git push origin feature/amazing-feature`)
+5. 🔃 Open a Pull Request
 
-### 💡 Ideas for Contribution
-
-- 🐛 Bug fixes
-- ✨ New features
-- 📝 Documentation improvements
-- 🎨 UI/UX enhancements
-- 🌍 Translations
+**Good first contributions:** bug fixes, editor polish, keyboard shortcuts, accessibility
+passes on the recorder UI, documentation, and translations.
 
 ---
 
-## 💜 Support My Work
+## 💜 Support
 
 <div align="center">
 
-If LoomLess has helped you, consider supporting its development!
+If LoomLess is useful to you, here is what actually helps:
 
-[![Support My Work](https://img.shields.io/badge/Support_My_Work-Donate_💜-ff69b4?style=for-the-badge)](https://moayaan.com/donate)
+⭐ **Star this repo** &nbsp;·&nbsp; 🐛 **Report bugs** &nbsp;·&nbsp; 📢 **Share [loomless.fun](https://loomless.fun)**
 
-**Other ways to support:**
-
-⭐ **Star this repo** - It helps others discover LoomLess
-
-🐛 **Report bugs** - Help make LoomLess better
-
-📢 **Spread the word** - Share [loomless.fun](https://loomless.fun) with friends and colleagues
-
-💬 **Feedback** - Your suggestions shape the future of LoomLess
+[![Support My Work](https://img.shields.io/badge/Support_My_Work-Donate-ff69b4?style=for-the-badge)](https://moayaan.com/donate)
 
 </div>
 
@@ -485,40 +408,21 @@ If LoomLess has helped you, consider supporting its development!
 
 ## 📄 License
 
-<div align="center">
-
-This project is licensed under the **MIT License**
-
-```
-MIT License - Feel free to use, modify, and distribute!
-```
-
-See [LICENSE](LICENSE) for details.
-
-</div>
-
----
-
-## 👨‍💻 Author
-
-<div align="center">
-
-**Built with 💜 by [♦moayaan.eth♦](https://moayaan.com)**
-
-[![Website](https://img.shields.io/badge/Website-moayaan.com-4f46e5?style=for-the-badge&logo=google-chrome&logoColor=white)](https://moayaan.com)
-[![GitHub](https://img.shields.io/badge/GitHub-moayaan1911-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/moayaan1911)
-[![X](https://img.shields.io/badge/X-moayaan1911-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/moayaan1911)
-
-</div>
+Released under the **MIT License**. Use it, fork it, ship it, sell it, just keep the notice.
+See [LICENSE](LICENSE) for the full text.
 
 ---
 
 <div align="center">
 
-### 🎬 **LoomLess** - Screen Recording, Simplified.
+**Built by [♦moayaan.eth♦](https://moayaan.com)**
 
-**Made with ❤️ for the privacy-conscious community**
+[![Website](https://img.shields.io/badge/moayaan.com-4f46e5?style=for-the-badge&logo=safari&logoColor=white)](https://moayaan.com)
+[![GitHub](https://img.shields.io/badge/moayaan1911-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/moayaan1911)
+[![X](https://img.shields.io/badge/moayaan1911-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/moayaan1911)
 
-🌐 [loomless.fun](https://loomless.fun)
+### 🎬 LoomLess: screen recording, simplified.
+
+**🌐 [loomless.fun](https://loomless.fun)**
 
 </div>

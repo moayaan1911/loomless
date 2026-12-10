@@ -1,44 +1,24 @@
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-04-23T00:00:00.000Z");
+import { siteUrl } from "@/lib/seo";
 
-  return [
-    {
-      url: "https://loomless.fun",
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: "https://loomless.fun/free-screen-recorder",
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: "https://loomless.fun/chrome-screen-recorder",
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: "https://loomless.fun/screen-recorder-for-mac",
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: "https://loomless.fun/faq",
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: "https://loomless.fun/loomless-studio-privacy-policy",
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+export default function sitemap(): MetadataRoute.Sitemap {
+  const origin = siteUrl();
+  const lastModified = new Date("2026-12-11T00:00:00.000Z");
+
+  const routes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
+    { path: "/", priority: 1, changeFrequency: "weekly" },
+    { path: "/chrome-screen-recorder", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/free-screen-recorder", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/screen-recorder-for-mac", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/loomless-studio-privacy-policy", priority: 0.5, changeFrequency: "monthly" },
   ];
+
+  return routes.map((route) => ({
+    url: route.path === "/" ? origin : `${origin}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
 }

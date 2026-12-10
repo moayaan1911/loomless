@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FaApple, FaChrome } from "react-icons/fa";
 
 export const size = {
   width: 1200,
@@ -10,8 +9,31 @@ export const size = {
 
 export const contentType = "image/png";
 
-const iconPath = join(process.cwd(), "public", "loomless-icon.png");
-const iconData = readFileSync(iconPath).toString("base64");
+const iconData = readFileSync(
+  join(process.cwd(), "public", "loomless-icon.png"),
+).toString("base64");
+
+/** Concentric rings, drawn as squares so Satori renders them without a canvas. */
+function rings() {
+  const radii = [520, 430, 350, 278, 214, 158, 110];
+  return radii.map((radius, index) => (
+    <div
+      key={radius}
+      style={{
+        position: "absolute",
+        right: -radius * 0.62,
+        top: 315 - radius,
+        width: radius * 2,
+        height: radius * 2,
+        borderRadius: "50%",
+        border: `${index === 0 ? 2 : 1}px solid rgba(139,134,255,${
+          index === 0 ? 0.4 : 0.22 - index * 0.02
+        })`,
+        display: "flex",
+      }}
+    />
+  ));
+}
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -22,38 +44,35 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background:
-            "radial-gradient(circle at 15% 10%, rgba(108,124,255,0.22), transparent 50%), radial-gradient(circle at 85% 90%, rgba(125,195,255,0.18), transparent 45%), linear-gradient(180deg, #f6f7fb 0%, #eceffa 100%)",
-          color: "#0b1020",
-          padding: "72px 80px",
+          justifyContent: "space-between",
+          position: "relative",
+          overflow: "hidden",
+          backgroundColor: "#05060f",
+          backgroundImage:
+            "radial-gradient(70% 60% at 8% 6%, rgba(75,69,232,0.42), rgba(5,6,15,0) 62%), radial-gradient(50% 50% at 96% 96%, rgba(181,124,255,0.26), rgba(5,6,15,0) 60%)",
+          color: "#eceeff",
+          padding: "64px 72px",
           fontFamily:
             'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "20px",
-          }}
-        >
+        {rings()}
+
+        <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
           <img
             src={`data:image/png;base64,${iconData}`}
-            width="88"
-            height="88"
-            alt="LoomLess icon"
-            style={{
-              borderRadius: "24px",
-              boxShadow: "0 24px 60px rgba(87, 105, 255, 0.35)",
-            }}
+            width="76"
+            height="76"
+            alt=""
+            style={{ borderRadius: "20px" }}
           />
           <div
             style={{
               display: "flex",
-              fontSize: "56px",
-              fontWeight: 800,
-              letterSpacing: "-0.03em",
-              color: "#0b1020",
+              fontSize: "36px",
+              fontWeight: 700,
+              letterSpacing: "-0.02em",
+              color: "#eceeff",
             }}
           >
             LoomLess
@@ -62,94 +81,51 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               marginLeft: "auto",
-              alignItems: "center",
-              gap: "12px",
+              fontSize: "20px",
+              fontWeight: 500,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+              color: "rgba(206,211,255,0.55)",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "12px 22px",
-                borderRadius: "999px",
-                border: "1px solid rgba(11,16,32,0.12)",
-                background: "rgba(255,255,255,0.8)",
-                fontSize: "22px",
-                fontWeight: 600,
-                color: "#0b1020",
-              }}
-            >
-              <FaApple size={22} color="#0b1020" />
-              macOS
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "12px 22px",
-                borderRadius: "999px",
-                border: "1px solid rgba(11,16,32,0.12)",
-                background: "rgba(255,255,255,0.8)",
-                fontSize: "22px",
-                fontWeight: 600,
-                color: "#0b1020",
-              }}
-            >
-              <FaChrome size={22} color="#0b1020" />
-              Chrome
-            </div>
+            Chrome extension
           </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            flex: 1,
-            justifyContent: "center",
-            gap: "24px",
-          }}
-        >
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px", position: "relative" }}>
           <div
             style={{
               display: "flex",
-              fontSize: "104px",
+              fontSize: "92px",
               fontWeight: 800,
-              lineHeight: 1.02,
-              letterSpacing: "-0.04em",
-              background: "linear-gradient(90deg, #1a1f3a 0%, #4a55c9 100%)",
-              backgroundClip: "text",
-              color: "transparent",
+              lineHeight: 1,
+              letterSpacing: "-0.045em",
+              color: "#ffffff",
             }}
           >
-            Free Screen Recorder
+            Record anything.
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: "104px",
+              fontSize: "92px",
               fontWeight: 800,
-              lineHeight: 1.02,
-              letterSpacing: "-0.04em",
-              background: "linear-gradient(90deg, #4a55c9 0%, #7d8cff 100%)",
-              backgroundClip: "text",
-              color: "transparent",
+              lineHeight: 1,
+              letterSpacing: "-0.045em",
+              color: "#8b86ff",
             }}
           >
-            &amp; Editor.
+            Keep everything.
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: "34px",
-              color: "#3a4268",
-              fontWeight: 500,
-              marginTop: "12px",
+              fontSize: "30px",
+              marginTop: "10px",
+              color: "rgba(236,238,255,0.78)",
             }}
           >
-            No sign up. No payment. No cloud. 100% local.
+            Screen, window or tab, with camera and mic. Edited and saved on your machine.
           </div>
         </div>
 
@@ -158,18 +134,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(11,16,32,0.08)",
-            paddingTop: "22px",
             fontSize: "24px",
-            color: "#5a638a",
             fontWeight: 600,
+            color: "rgba(206,211,255,0.6)",
           }}
         >
-          <div style={{ display: "flex", letterSpacing: "0.08em" }}>
-            loomless.fun
-          </div>
+          <div style={{ display: "flex", letterSpacing: "0.04em" }}>loomless.fun</div>
           <div style={{ display: "flex", letterSpacing: "0.04em" }}>
-            Open source · Privacy-first
+            Free · Open source · Nothing uploads
           </div>
         </div>
       </div>

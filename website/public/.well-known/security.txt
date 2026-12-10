@@ -1,0 +1,5 @@
+Contact: mailto:moayaan.eth@gmail.com
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://loomless.fun/.well-known/security.txt
+Policy: https://loomless.fun/faq

@@ -1,756 +1,469 @@
-"use client";
-
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useCallback } from "react";
 import {
-  ShieldCheck, Github, Check, Plus, Play,
-  ArrowUpRight, Globe, Heart, User, Moon, Sun, ExternalLink, MessageCircle,
+  ArrowRight,
+  Camera,
+  Chrome,
+  Crop,
+  Gauge,
+  Github,
+  Mic,
+  MonitorUp,
+  MousePointer2,
+  PenLine,
+  ShieldCheck,
+  WifiOff,
 } from "lucide-react";
-import { FaApple, FaChrome } from "react-icons/fa";
 
-const Tick = () => <Check size={16} className="check" />;
+import { FAQ } from "@/lib/faq";
+import { LINKS, SITE } from "@/lib/seo";
 
-const links = {
-  desktopDownload:
-    "https://github.com/moayaan1911/loomless/releases/download/v1.0.0/LoomLess_1.0.0_aarch64.dmg",
-  chrome:
-    "https://chromewebstore.google.com/detail/loomless/hpblkhdjmbiokmnemdmccpppjeoddecj",
-  chromeDownloader:
-    "https://chromewebstore.google.com/detail/loomless-downloader/oghfagmhgdinagefagjpamiggcofjmii",
-  github: "https://github.com/moayaan1911/loomless",
-  releases: "https://github.com/moayaan1911/loomless/releases/latest",
-  donate: "https://moayaan.com/donate",
-  author: "https://moayaan.com",
-  privacy: "/loomless-studio-privacy-policy",
-  faq: "/faq",
-  freeRecorder: "/free-screen-recorder",
-  chromeRecorder: "/chrome-screen-recorder",
-  macRecorder: "/screen-recorder-for-mac",
-  imanvibes: "https://imanvibes.vercel.app",
+export const metadata: Metadata = {
+  title: `${SITE.name}: free local screen recorder for Chrome`,
+  description: SITE.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${SITE.name}: free local screen recorder for Chrome`,
+    description: SITE.description,
+    url: "/",
+  },
 };
 
-const faqItems = [
+const STEPS = [
   {
-    question: "What is LoomLess?",
-    answer:
-      "LoomLess is a free, open-source screen recording suite. We offer LoomLess Studio for macOS (full desktop screen recording + editing) and as a Chrome extension (browser recording with built-in editor). Everything is 100% local-first.",
+    num: "01",
+    title: "Install, then hit record",
+    body: "Add LoomLess to Chrome and open it from the toolbar. No account, no dashboard, no email confirmation waiting in a tab somewhere.",
   },
   {
-    question: "Does LoomLess upload my recordings?",
-    answer:
-      "No. Your recordings never leave your device. Everything stays local. No cloud uploads, no servers, no privacy concerns.",
+    num: "02",
+    title: "Choose what gets captured",
+    body: "Whole screen, one window, or a single tab. Layer in the camera bubble and your microphone only when the recording needs them.",
   },
   {
-    question: "What can I download today?",
-    answer:
-      "You can download LoomLess Studio for macOS (DMG) and the LoomLess Studio Chrome extension from the Chrome Web Store. You can also install LoomLess Downloader, our separate extension for saving media from Twitter/X and Reddit.",
+    num: "03",
+    title: "Stay on the page you are recording",
+    body: "Pause, resume and stop from a floating control that follows you across tabs. Draw on the screen with the pen, arrow, box or highlight tool while the take keeps running.",
   },
   {
-    question: "Is it really free?",
-    answer:
-      "Yes. LoomLess is completely free and open source. No paid tiers, no hidden costs. If you find it useful, you can support development via donations.",
-  },
-  {
-    question: "What is LoomLess Downloader?",
-    answer:
-      "LoomLess Downloader is a separate free Chrome extension that adds one-click download buttons to Twitter/X and Reddit posts. It handles images, videos, and GIFs. Fully client-side with no tracking, and open source.",
-  },
-  {
-    question: "Do I need an account?",
-    answer:
-      "Never. No signup, no account, no email required. Just download and use. Your privacy is the point.",
+    num: "04",
+    title: "Trim, crop, export, done",
+    body: "Cut the dead air, crop to the part that matters, set the speed, then write a WebM or MP4 file straight to your own disk. Nothing was uploaded at any point.",
   },
 ];
 
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "LoomLess",
-    url: "https://loomless.fun",
-    description:
-      "Free screen recorder for Mac and Chrome. Local-first, privacy-focused, with a macOS desktop app and a Chrome extension recording flow.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "LoomLess for macOS",
-    operatingSystem: "macOS",
-    applicationCategory: "MultimediaApplication",
-    softwareVersion: "1.0.0",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    downloadUrl: links.desktopDownload,
-    url: "https://loomless.fun",
-    image: "https://loomless.fun/loomless-icon.png",
-    description:
-      "Free screen recorder for Mac. The macOS desktop app records locally and saves directly after capture.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "LoomLess Chrome Extension",
-    operatingSystem: "Chrome",
-    applicationCategory: "BrowserApplication",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    downloadUrl: links.chrome,
-    url: "https://loomless.fun",
-    image: "https://loomless.fun/loomless-icon.png",
-    description:
-      "Free Chrome screen recorder extension with a local-first recording and editing workflow.",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    name: "LoomLess desktop promo",
-    description:
-      "Short preview of LoomLess, the free local-first screen recorder for Mac and Chrome.",
-    thumbnailUrl: ["https://loomless.fun/mac-preview-home.png"],
-    contentUrl: "https://loomless.fun/loomless-desktop-demo.mp4",
-    embedUrl: "https://loomless.fun",
-    uploadDate: "2026-04-19",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  },
+const COMPARE = [
+  { label: "Price", us: "Free, MIT licensed", them: "Free tier, then a subscription" },
+  { label: "Where the video goes", us: "Stays on your machine", them: "Uploaded to their cloud" },
+  { label: "Account", us: "None. Ever.", them: "Required to view your own recordings" },
+  { label: "Recording length", us: "Limited only by your disk", them: "Time-capped on the free plan" },
+  { label: "Watermark", us: "Never", them: "On the free plan" },
+  { label: "Editing", us: "Trim, crop and speed in the extension", them: "Often behind the paid tier" },
+  { label: "Source code", us: "Public on GitHub", them: "Closed" },
+  { label: "Analytics on the site", us: "None, and no cookies either", them: "Product analytics and session replay" },
 ];
 
-const features = [
-  {
-    num: "Preview 01",
-    title: "Start in seconds",
-    desc: "Pick a recording mode screen, window, or camera overlay and jump into capture without clutter. No setup, no config, just record.",
-    tags: "Screen \u00B7 Window \u00B7 Camera \u00B7 Mic",
-    image: "/mac-preview-home.png",
-    alt: "LoomLess home screen with recording modes",
-  },
-  {
-    num: "Preview 02",
-    title: "Stay focused while recording",
-    desc: "Minimal floating controls keep your attention on the content that matters. Record, pause, annotate, and stop without breaking flow.",
-    tags: "Minimal UI \u00B7 Floating controls \u00B7 No distraction",
-    image: "/mac-preview-recording.png",
-    alt: "LoomLess recording screen with floating controls",
-  },
-  {
-    num: "Preview 03",
-    title: "Edit locally",
-    desc: "Trim, refine, and export without ever leaving LoomLess. Your raw footage never touches a server. Full editor built into the extension.",
-    tags: "Trim \u00B7 Crop \u00B7 Speed \u00B7 Export",
-    image: "/mac-preview-editor.png",
-    alt: "LoomLess editor interface with timeline and trim tools",
-  },
+const PRIVACY_POINTS = [
+  "Capture, edit and export all run locally in the browser",
+  "No LoomLess server ever receives your recording",
+  "No account, no email, no profile held about you",
+  "No analytics, no telemetry, no tracking cookies",
+  "Open source under MIT, so the claim is checkable",
 ];
 
-export default function Home() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mounted, setMounted] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const extremeRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  const setRevealRef = useCallback((i: number) => (el: HTMLDivElement | null) => {
-    revealRefs.current[i] = el;
-  }, []);
-
-  const setExtremeRef = useCallback((i: number) => (el: HTMLDivElement | null) => {
-    extremeRefs.current[i] = el;
-  }, []);
-
-  // Theme init
-  useEffect(() => {
-    const stored = window.localStorage.getItem("loomless-theme");
-    const next = stored === "dark" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem("loomless-theme", theme);
-  }, [theme, mounted]);
-
-  // Scroll reveal observer
-  useEffect(() => {
-    const all = [
-      ...revealRefs.current.filter(Boolean),
-      ...extremeRefs.current.filter(Boolean),
-    ];
-    if (!all.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    all.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, [mounted]);
-
-  // 3D tilt effect
-  useEffect(() => {
-    if (!mounted) return;
-    const hasHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!hasHover) return;
-
-    const wrappers = document.querySelectorAll<HTMLDivElement>('[data-tilt]');
-    const handlers: (() => void)[] = [];
-
-    wrappers.forEach((wrapper) => {
-      const inner = wrapper.querySelector(".feature-visual-inner") as HTMLElement;
-      if (!inner) return;
-
-      const onMove = (e: MouseEvent) => {
-        const rect = wrapper.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        inner.style.transform = `perspective(800px) rotateX(${(y - 0.5) * -8}deg) rotateY(${(x - 0.5) * 8}deg) scale3d(1.02,1.02,1.02)`;
-      };
-      const onLeave = () => {
-        inner.style.transform = "";
-      };
-
-      wrapper.addEventListener("mousemove", onMove);
-      wrapper.addEventListener("mouseleave", onLeave);
-      handlers.push(() => {
-        wrapper.removeEventListener("mousemove", onMove);
-        wrapper.removeEventListener("mouseleave", onLeave);
-      });
-    });
-
-    return () => handlers.forEach((h) => h());
-  }, [mounted]);
-
-  // Scroll parallax on feature rows
-  useEffect(() => {
-    if (!mounted) return;
-    const rows = document.querySelectorAll(".feature-row");
-    if (!rows.length) return;
-
-    let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          rows.forEach((row) => {
-            const rect = row.getBoundingClientRect();
-            const center = rect.top + rect.height / 2;
-            const offset = (center - window.innerHeight / 2) / window.innerHeight;
-            const visual = row.querySelector(".feature-visual");
-            if (visual) {
-              const inner = visual.querySelector(".feature-visual-inner") as HTMLElement;
-              if (inner && !visual.matches(":hover")) {
-                inner.style.transform = `perspective(800px) rotateX(${offset * 2}deg) rotateY(${offset * -1.5}deg)`;
-              }
-            }
-          });
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [mounted]);
-
-  // Header border color on scroll
-  useEffect(() => {
-    if (!mounted) return;
-    const hero = document.getElementById("hero");
-    const header = document.getElementById("main-header");
-    if (!hero || !header) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        (header as HTMLElement).style.borderBottomColor = entry.isIntersecting
-          ? "var(--divider)"
-          : "var(--accent-subtle)";
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [mounted]);
-
-  // Structured data script
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(structuredData);
-    document.head.appendChild(script);
-    return () => script.remove();
-  }, []);
-
-  const toggleFaq = (idx: number) => {
-    setOpenFaq(openFaq === idx ? null : idx);
-  };
-
-  if (!mounted) {
-    return (
-      <div style={{ background: "var(--bg)", minHeight: "100vh" }} />
-    );
-  }
+export default function HomePage() {
+  const faqPreview = FAQ.slice(0, 5);
 
   return (
-    <>
-      {/* Ambient background */}
-      <div className="dot-pattern" />
-      <div className="glow-1" />
-      <div className="glow-2" />
+    <main>
+      {/* Hero: the headline is the design, the demo runs beside it. */}
+      <section className="band" id="top">
+        <div className="shell hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow reveal">Local-first screen recorder for Chrome</span>
 
-      {/* ===== HEADER ===== */}
-      <header className="l-header" id="main-header">
-        <div className="container">
-          <Link href="/" className="logo">
-            <span className="logo-icon">
-              <Image src="/loomless-icon.png" alt="L" width={22} height={22} />
-            </span>
-            LoomLess
-          </Link>
-
-          <div className="nav-minimal">
-            <Link href={links.privacy} className="nav-minimal-link">
-              <ShieldCheck size={14} />
-              Privacy
-            </Link>
-            <Link href={links.releases} target="_blank" rel="noopener noreferrer" className="nav-minimal-link">
-              <ExternalLink size={14} />
-              Releases
-            </Link>
-            <Link href={links.donate} target="_blank" rel="noopener noreferrer" className="nav-minimal-link">
-              <Heart size={14} />
-              Support
-            </Link>
-            <Link href={links.author} target="_blank" rel="noopener noreferrer" className="nav-minimal-link">
-              <User size={14} />
-              Connect
-            </Link>
-            <Link href={links.github} target="_blank" rel="noopener noreferrer" className="nav-minimal-link">
-              <Github size={14} />
-              GitHub
-            </Link>
-            <Link href="https://x.com/moayaan1911" target="_blank" rel="noopener noreferrer" className="nav-minimal-link">
-              <MessageCircle size={14} />
-              X
-            </Link>
-          </div>
-
-          <div className="nav-actions">
-            <Link
-              href={links.desktopDownload}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <FaApple size={16} />
-              <span>Download for Mac</span>
-            </Link>
-            <Link
-              href={links.chrome}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              <FaChrome size={16} />
-              <span>Add to Chrome</span>
-            </Link>
-            <button
-              className="theme-toggle"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main>
-        {/* ===== HERO ===== */}
-        <section className="hero section" id="hero">
-          <div className="container">
-            <div className="reveal" ref={setRevealRef(0)}>
-              <div className="hero-badge">
-                <ShieldCheck size={14} />
-                Your video never leaves your device
-              </div>
-            </div>
-
-            <h1 className="reveal reveal-delay-1" ref={setRevealRef(1)}>
-              <span className="word-reveal"><span>Clean</span></span>{' '}
-              <span className="word-reveal"><span>capture.</span></span>{' '}
-              <span className="word-reveal"><span><span className="accent-word">Local</span></span></span>{' '}
-              <span className="word-reveal"><span><span className="accent-word">edits.</span></span></span>{' '}
-              <span className="word-reveal"><span>Zero</span></span>{' '}
-              <span className="word-reveal"><span>nonsense.</span></span>
+            <h1 className="display-xl reveal" style={{ marginTop: "1.6rem" }}>
+              <span className="hero-line">
+                <span>Record anything.</span>
+              </span>
+              <span className="hero-line">
+                <span>
+                  Keep <span className="serif grad-text">everything</span>.
+                </span>
+              </span>
             </h1>
 
-            <p className="sub2 reveal reveal-delay-2" ref={setRevealRef(3)}>
-              No sign up. No cloud upload. No forced account. Free and open-source, just record, edit, and export locally.
+            <p className="lede reveal" style={{ marginTop: "1.9rem" }}>
+              LoomLess captures your screen, a window or a single tab in Chrome,
+              with your camera and microphone if you want them. It trims, crops
+              and exports on your own machine. No account, no upload, no
+              watermark, no time limit.
             </p>
 
-            <div className="hero-actions reveal reveal-delay-3" ref={setRevealRef(4)}>
+            <div className="actions reveal" style={{ marginTop: "2.4rem" }}>
               <Link
-                href={links.desktopDownload}
+                href={LINKS.studio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-solid"
               >
-                <FaApple size={18} />
-                Download for Mac
+                <Chrome size={16} />
+                Add to Chrome, it is free
               </Link>
-              <Link
-                href={links.chrome}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <FaChrome size={18} />
-                Add to Chrome
+              <Link href="#how" className="btn btn-text">
+                See how a recording goes
+                <ArrowRight size={16} className="arrow" />
               </Link>
             </div>
 
-            <div className="video-placeholder reveal reveal-delay-4" ref={setRevealRef(5)}>
+            <div
+              className="reveal"
+              style={{
+                marginTop: "2.6rem",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "1.8rem",
+                color: "var(--faint)",
+                fontFamily: "var(--font-mono), monospace",
+                fontSize: "0.72rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+              }}
+            >
+              <span>MIT licensed</span>
+              <span>Manifest V3</span>
+              <span>No cookies, no analytics</span>
+              <span>Works on Mac inside Chrome</span>
+            </div>
+          </div>
+
+          <div className="hero-media reveal reveal-slow">
+            <div className="demo-shot">
               <video
-                ref={videoRef}
-                src="/loomless-desktop-demo.mp4"
-                poster="/mac-preview-home.png"
-                controls={isPlaying}
+                src="/opt/demo.mp4"
+                poster="/opt/demo-poster.webp"
+                autoPlay
+                muted
+                loop
                 playsInline
                 preload="metadata"
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  borderRadius: "var(--radius-lg)",
-                  zIndex: 1,
-                }}
+                aria-label="Short tour of LoomLess recording, annotating, editing and exporting in Chrome"
               />
-              {!isPlaying && (
-                <div
-                  className="play-btn"
-                  onClick={() => videoRef.current?.play()}
-                  style={{ zIndex: 2, cursor: "pointer" }}
-                >
-                  <Play size={28} fill="currentColor" />
-                </div>
-              )}
             </div>
-
-            <div className="reveal reveal-delay-5" ref={setRevealRef(6)}>
-              <Link href={links.github} target="_blank" rel="noopener noreferrer" className="hero-github">
-                <Github size={18} />
-                Star on GitHub
-              </Link>
-            </div>
-
-            <div className="reveal reveal-delay-5" ref={setRevealRef(20)}>
-              <div className="peerlist-badge">
-                <a
-                  href="https://peerlist.io/ayaaneth/project/loomless--screen-recorder-for-mac--chrome"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`https://peerlist.io/api/v1/projects/embed/PRJHGNQ67R6NJRLLM38BOGGONDD8JQ?showUpvote=true&theme=${theme}`}
-                    alt="LoomLess | Screen Recorder for Mac & Chrome"
-                    style={{ width: "auto", height: "72px" }}
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== FEATURES ===== */}
-        <section className="section" id="features">
-          <div className="container">
-            <div className="section-header reveal" ref={setRevealRef(7)}>
-              <span className="section-label">Features</span>
-              <h2>Capture, edit, export. All on your machine.</h2>
-              <p>Everything you need for quick, private screen recordings. No cloud, no clutter.</p>
-            </div>
-
-            <div className="features-wrap">
-              {features.map((feat, i) => (
-                <div
-                  key={feat.num}
-                  className={`feature-row ${i % 2 === 1 ? "flipped" : ""}`}
-                >
-                  <div
-                    className={`feature-visual extreme-reveal ${i % 2 === 1 ? "extreme-reveal-right" : "extreme-reveal-left"}`}
-                    ref={setExtremeRef(i * 2)}
-                    data-tilt
-                  >
-                    <div className="feature-visual-inner">
-                      <div className="feature-screenshot">
-                        <Image
-                          src={feat.image}
-                          alt={feat.alt}
-                          width={720}
-                          height={450}
-                          style={{ width: "100%", height: "auto", objectFit: "contain" }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    className={`feature-text extreme-reveal ${i % 2 === 1 ? "extreme-reveal-left" : "extreme-reveal-right"}`}
-                    ref={setExtremeRef(i * 2 + 1)}
-                  >
-                    <div className="feature-num">{feat.num}</div>
-                    <h3>{feat.title}</h3>
-                    <p>{feat.desc}</p>
-                    <span className="feature-tag">
-                      <Check size={14} />
-                      {feat.tags}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== DOWNLOADS ===== */}
-        <section className="section" id="downloads">
-          <div className="container">
-            <div className="section-header reveal" ref={setRevealRef(8)}>
-              <span className="section-label">Downloads</span>
-              <h2>Get LoomLess Studio</h2>
-              <p>Available now for macOS and Chrome. Mobile (coming soon).</p>
-            </div>
-
-            <div className="reveal reveal-delay-1" ref={setRevealRef(9)}>
-              <div className="dl-actions">
-                <Link
-                  href={links.desktopDownload}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dl-card"
-                >
-                  <div className="dl-card-icon">
-                    <FaApple size={24} />
-                  </div>
-                  <div className="dl-card-body">
-                    <h3>Download Mac App</h3>
-                    <p>LoomLess Studio v1.0.0 &middot; DMG download &middot; Tauri app</p>
-                  </div>
-                  <div className="dl-card-arrow">
-                    <ArrowUpRight size={18} />
-                  </div>
-                </Link>
-                <Link
-                  href={links.chrome}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="dl-card"
-                >
-                  <div className="dl-card-icon">
-                    <FaChrome size={24} />
-                  </div>
-                  <div className="dl-card-body">
-                    <h3>Chrome Extension</h3>
-                    <p>LoomLess Studio &middot; Chrome Web Store &middot; MV3 with editor</p>
-                  </div>
-                  <div className="dl-card-arrow">
-                    <ArrowUpRight size={18} />
-                  </div>
-                </Link>
-              </div>
-              <div className="dl-secondary">
-                <Link href={links.releases} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <Globe size={14} />
-                  Releases
-                </Link>
-                <Link href={links.donate} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <Heart size={14} />
-                  Support Dev
-                </Link>
-                <Link href={links.author} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  <User size={14} />
-                  Connect with Dev
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== WHY LOOMLESS? ===== */}
-        <section className="section" id="compare">
-          <div className="container">
-            <div className="section-header reveal" ref={setRevealRef(10)}>
-              <span className="section-label">Why LoomLess?</span>
-              <h2>Local-first. Free. Open source.</h2>
-              <p>No subscription. No cloud dependency. Just a better way to record.</p>
-            </div>
-
-            <div className="compare-wrap reveal" ref={setRevealRef(11)}>
-              <table className="compare-table">
-                <thead>
-                  <tr>
-                    <th></th>
-                    <th>LoomLess</th>
-                    <th>Loom</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Price</td>
-                    <td className="highlight-col">Free</td>
-                    <td>Paid (higher tiers)</td>
-                  </tr>
-                  <tr>
-                    <td>Storage</td>
-                    <td className="highlight-col">Local, stays on your device</td>
-                    <td>Cloud upload required</td>
-                  </tr>
-                  <tr>
-                    <td>Account</td>
-                    <td className="highlight-col">No account needed</td>
-                    <td>Account required</td>
-                  </tr>
-                  <tr>
-                    <td>Source</td>
-                    <td className="highlight-col">Open source</td>
-                    <td>Proprietary</td>
-                  </tr>
-                  <tr>
-                    <td>Recording limit</td>
-                    <td className="highlight-col">Unlimited</td>
-                    <td>5 min (free tier)</td>
-                  </tr>
-                  <tr>
-                    <td>Desktop app</td>
-                    <td><Tick /> macOS</td>
-                    <td><Tick /> macOS + Windows</td>
-                  </tr>
-                  <tr>
-                    <td>Chrome extension</td>
-                    <td><Tick /></td>
-                    <td><Tick /></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== FAQ ===== */}
-        <section className="section" id="faq">
-          <div className="container">
-            <div className="section-header reveal" ref={setRevealRef(12)}>
-              <span className="section-label">FAQ</span>
-              <h2>Questions? We have answers.</h2>
-            </div>
-
-            <div className="faq-list">
-              {faqItems.map((item, idx) => (
-                <div
-                  key={item.question}
-                  className={`faq-item${openFaq === idx ? " open" : ""}`}
-                  ref={setRevealRef(13 + idx)}
-                >
-                  <button
-                    className="faq-question"
-                    onClick={() => toggleFaq(idx)}
-                  >
-                    {item.question}
-                    <Plus size={20} />
-                  </button>
-                  {openFaq === idx && (
-                    <div className="faq-answer">
-                      <p>{item.answer}</p>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== ALSO AVAILABLE ===== */}
-        <section className="section" id="downloader" style={{ padding: 0 }}>
-          <div className="container">
-            <div className="also-card reveal" ref={setRevealRef(19)}>
-              <div className="also-header">
-                <span className="section-label">Also Available</span>
-              </div>
-              <div className="also-entries">
-                <div className="also-entry">
-                  <div className="also-entry-left">
-                    <span className="also-entry-title">LoomLess Downloader</span>
-                    <span className="also-entry-desc">Save media from Twitter/X and Reddit in one click. Free, open source, no tracking.</span>
-                  </div>
-                  <div className="also-entry-right">
-                    <Link
-                      href={links.chromeDownloader}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary"
-                      style={{ fontSize: ".8rem", padding: ".45rem 1rem" }}
-                    >
-                      <FaChrome size={13} />
-                      Add to Chrome
-                    </Link>
-                  </div>
-                </div>
-                <div className="also-entry">
-                  <div className="also-entry-left">
-                    <span className="also-entry-title">ImanVibes</span>
-                    <span className="also-entry-desc">Quranic Comfort for every Mood</span>
-                  </div>
-                  <div className="also-entry-right">
-                    <Link
-                      href={links.imanvibes}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-secondary"
-                      style={{ fontSize: ".8rem", padding: ".45rem 1rem" }}
-                    >
-                      <Globe size={13} />
-                      Visit Site
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* ===== FOOTER ===== */}
-      <footer className="l-footer">
-        <div className="container">
-          <div className="footer-bottom">
-            &copy; {new Date().getFullYear()} LoomLess. Open source. Built with care.
+            <p className="shot-caption">A 12 second tour: record, annotate, edit, export</p>
           </div>
         </div>
-      </footer>
-    </>
+      </section>
+
+      {/* How it works */}
+      <section className="band" id="how">
+        <div className="shell">
+          <span className="eyebrow reveal">How it goes</span>
+          <h2 className="display-lg reveal" style={{ marginTop: "1.2rem", maxWidth: "22ch" }}>
+            Four steps between you and a finished file.
+          </h2>
+
+          <div className="steps" style={{ marginTop: "3.4rem" }}>
+            {STEPS.map((step) => (
+              <div key={step.num} className="reveal">
+                <span className="step-num">{step.num}</span>
+                <h3 className="step-title">{step.title}</h3>
+                <p className="step-body">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Capture */}
+      <section className="band">
+        <div className="shell feature-band">
+          <div className="reveal">
+            <span className="eyebrow">Capture</span>
+            <h2 className="display-md" style={{ marginTop: "1rem" }}>
+              Screen, window, tab. Your call, every time.
+            </h2>
+            <p className="lede" style={{ marginTop: "1.1rem" }}>
+              Recording a bug means capturing one tab. Recording a walkthrough
+              means the whole screen with your voice over it. Same extension,
+              one menu apart.
+            </p>
+            <ul className="spec-list" style={{ marginTop: "1.8rem" }}>
+              <li>
+                <MonitorUp size={17} aria-hidden="true" />
+                Entire screen, a single window, or one browser tab
+              </li>
+              <li>
+                <Mic size={17} aria-hidden="true" />
+                Microphone narration on its own or alongside system audio
+              </li>
+              <li>
+                <Camera size={17} aria-hidden="true" />
+                Webcam bubble you can drag into place before you start
+              </li>
+            </ul>
+          </div>
+
+          <figure className="reveal reveal-slow" style={{ margin: 0 }}>
+            <div className="shot">
+              <Image
+                src="/opt/studio-1.webp"
+                alt="LoomLess Studio recording modes for screen, window and tab capture"
+                width={1600}
+                height={960}
+                priority
+              />
+            </div>
+            <figcaption className="shot-caption">Capture modes</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Annotate and control */}
+      <section className="band">
+        <div className="shell feature-band">
+          <figure className="reveal reveal-slow" style={{ margin: 0, order: 2 }}>
+            <div className="shot">
+              <Image
+                src="/opt/studio-2.webp"
+                alt="Floating recording controls and the annotation toolbar drawn over a live page"
+                width={1400}
+                height={875}
+              />
+            </div>
+            <figcaption className="shot-caption">Floating controls and annotation</figcaption>
+          </figure>
+
+          <div className="reveal" style={{ order: 1 }}>
+            <span className="eyebrow">While recording</span>
+            <h2 className="display-md" style={{ marginTop: "1rem" }}>
+              Draw on the screen without leaving the take.
+            </h2>
+            <p className="lede" style={{ marginTop: "1.1rem" }}>
+              The floating control keeps pause and stop one click away on
+              whatever page you are on, and the annotation toolbar lets you
+              circle the exact thing you are talking about as it happens.
+            </p>
+            <ul className="spec-list" style={{ marginTop: "1.8rem" }}>
+              <li>
+                <MousePointer2 size={17} aria-hidden="true" />
+                Pause, resume and stop from a draggable control that follows page to page
+              </li>
+              <li>
+                <PenLine size={17} aria-hidden="true" />
+                Pen, arrow, rectangle, highlight, text and eraser with five colours and three widths
+              </li>
+              <li>
+                <ShieldCheck size={17} aria-hidden="true" />
+                Annotations are drawn by the extension, not injected into the page you record
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Editor */}
+      <section className="band">
+        <div className="shell feature-band">
+          <div className="reveal">
+            <span className="eyebrow">Editor</span>
+            <h2 className="display-md" style={{ marginTop: "1rem" }}>
+              The boring parts get cut before the file exists.
+            </h2>
+            <p className="lede" style={{ marginTop: "1.1rem" }}>
+              Trim the setup, crop to the region that matters, speed up the slow
+              parts, then export. It all runs in the same tab that recorded the
+              take, so there is no upload step in the middle of your edit.
+            </p>
+            <ul className="spec-list" style={{ marginTop: "1.8rem" }}>
+              <li>
+                <Crop size={17} aria-hidden="true" />
+                Trim start and end, then crop to any rectangle
+              </li>
+              <li>
+                <Gauge size={17} aria-hidden="true" />
+                Playback speed from 0.5x to 2x
+              </li>
+              <li>
+                <WifiOff size={17} aria-hidden="true" />
+                Export WebM or MP4 locally, with no size cap from us
+              </li>
+            </ul>
+          </div>
+
+          <figure className="reveal reveal-slow" style={{ margin: 0 }}>
+            <div className="shot">
+              <Image
+                src="/opt/studio-3.webp"
+                alt="LoomLess built-in editor with trim, crop and speed controls"
+                width={1400}
+                height={875}
+              />
+            </div>
+            <figcaption className="shot-caption">Built-in editor</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Comparison */}
+      <section className="band" id="compare">
+        <div className="shell">
+          <span className="eyebrow reveal">Why not just use Loom</span>
+          <h2 className="display-lg reveal" style={{ marginTop: "1.2rem", maxWidth: "24ch" }}>
+            Local first is not a feature. It is the whole product.
+          </h2>
+
+          <div className="reveal" style={{ marginTop: "2.8rem", overflowX: "auto" }}>
+            <table className="compare">
+              <thead>
+                <tr>
+                  <th scope="col">&nbsp;</th>
+                  <th scope="col">LoomLess</th>
+                  <th scope="col">Typical cloud recorder</th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARE.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row" style={{ fontWeight: 500, textAlign: "left" }}>
+                      {row.label}
+                    </th>
+                    <td className="us">{row.us}</td>
+                    <td className="them">{row.them}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy */}
+      <section className="band">
+        <div className="shell feature-band">
+          <div className="reveal">
+            <span className="eyebrow">The promise, spelled out</span>
+            <h2 className="display-lg" style={{ marginTop: "1.1rem", maxWidth: "18ch" }}>
+              Your video never leaves your device.
+            </h2>
+            <p className="lede" style={{ marginTop: "1.2rem" }}>
+              That sentence is the product spec, not a slogan. Everything below
+              is verifiable in the source on GitHub.
+            </p>
+          </div>
+
+          <ul className="spec-list reveal reveal-slow" style={{ fontSize: "1.02rem" }}>
+            {PRIVACY_POINTS.map((point) => (
+              <li key={point}>
+                <ShieldCheck size={17} aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Desktop honesty */}
+      <section className="band-tight">
+        <div className="shell">
+          <p className="small-note reveal" style={{ maxWidth: "70ch" }}>
+            <strong style={{ color: "var(--fg)" }}>About the Mac desktop app:</strong>{" "}
+            a v1.0.0 build of LoomLess Studio for macOS exists in the{" "}
+            <Link href={LINKS.releases} className="text-link" target="_blank" rel="noopener noreferrer">
+              GitHub releases
+            </Link>{" "}
+            for reference, but it is no longer developed, built or supported. All
+            current work ships in the Chrome extension, which records on a Mac
+            just as well without a separate download.
+          </p>
+        </div>
+      </section>
+
+      {/* FAQ preview */}
+      <section className="band" id="faq">
+        <div className="shell">
+          <span className="eyebrow reveal">Questions</span>
+          <h2 className="display-lg reveal" style={{ marginTop: "1.2rem" }}>
+            The short answers.
+          </h2>
+
+          <div className="faq-list" style={{ marginTop: "2.6rem" }}>
+            {faqPreview.map((item, index) => (
+              <details key={item.question} className="faq-item reveal" open={index === 0}>
+                <summary>
+                  <span className="mark" aria-hidden="true">
+                    +
+                  </span>
+                  {item.question}
+                </summary>
+                <p className="faq-answer">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+
+          <div className="reveal" style={{ marginTop: "2rem" }}>
+            <Link href={LINKS.faq} className="btn btn-text">
+              All the questions, in one place
+              <ArrowRight size={16} className="arrow" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Close */}
+      <section className="band">
+        <div className="shell" style={{ textAlign: "center" }}>
+          <h2 className="display-lg reveal" style={{ margin: "0 auto", maxWidth: "20ch" }}>
+            Install once, then record like nobody is watching.
+          </h2>
+          <p className="lede reveal" style={{ margin: "1.4rem auto 0" }}>
+            Free, open source, and it stays on your machine whether you record
+            for ten seconds or ten hours.
+          </p>
+
+          <div
+            className="reveal"
+            style={{ marginTop: "2.4rem", display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "1.4rem" }}
+          >
+            <Link
+              href={LINKS.studio}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-solid"
+            >
+              <Chrome size={16} />
+              Add LoomLess to Chrome
+            </Link>
+            <Link
+              href={LINKS.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-text"
+            >
+              <Github size={16} />
+              Read the source on GitHub
+            </Link>
+          </div>
+
+          <div className="reveal" style={{ marginTop: "2.6rem" }}>
+            <a
+              href={LINKS.peerlist}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: "inline-flex" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://peerlist.io/api/v1/projects/embed/PRJHGNQ67R6NJRLLM38BOGGONDD8JQ?showUpvote=true&theme=dark"
+                alt="LoomLess on Peerlist"
+                height={64}
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

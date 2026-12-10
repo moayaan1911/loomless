@@ -1,20 +1,31 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 
-interface Section {
-  icon: string;
+import JsonLd from "@/components/json-ld";
+import { LINKS, SITE, absolute, siteUrl } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Privacy policy",
+  description:
+    "The LoomLess privacy policy: what is collected (nothing), which permissions the extension requests, and how local storage is used.",
+  alternates: { canonical: "/loomless-studio-privacy-policy" },
+  openGraph: {
+    title: `Privacy policy | ${SITE.name}`,
+    description:
+      "No accounts, no uploads, no analytics. The full permission list and data handling for LoomLess Studio.",
+    url: "/loomless-studio-privacy-policy",
+  },
+};
+
+type Section = {
   title: string;
   bullets: string[];
   footer?: string;
-}
+};
 
-const studioSections: Section[] = [
+const STUDIO: Section[] = [
   {
-    icon: "🔒",
-    title: "Core Privacy Principle",
+    title: "Core privacy principle",
     bullets: [
       "No account, signup, or login required",
       "Recordings are never uploaded to any server",
@@ -23,8 +34,7 @@ const studioSections: Section[] = [
     ],
   },
   {
-    icon: "💻",
-    title: "How Recordings Work",
+    title: "How recordings work",
     bullets: [
       "Screen, camera, and mic capture run locally via browser APIs",
       "Recordings stored temporarily on your device for editing",
@@ -33,198 +43,149 @@ const studioSections: Section[] = [
     ],
   },
   {
-    icon: "📦",
-    title: "Local Storage",
+    title: "Local storage",
     bullets: [
       "Temporary storage used only to move from recording to editing",
       "Never shared, never used for analytics or profiling",
     ],
   },
   {
-    icon: "🔑",
-    title: "Permissions",
+    title: "Permissions, and why each one exists",
     bullets: [
-      "tabs & activeTab — open and coordinate the recorder/editor tabs",
-      "scripting — inject floating controls during recording",
-      "Host permissions — only so controls appear on the page you record",
-      "None of these read your page content or browsing history",
+      "tabs and activeTab: open and coordinate the recorder and editor tabs",
+      "scripting: inject the floating controls on the page you are recording",
+      "Host permissions: only so those controls appear where you are recording",
+      "None of these read your page content or your browsing history",
     ],
   },
   {
-    icon: "🎤",
-    title: "Camera & Microphone",
+    title: "Camera and microphone",
     bullets: [
-      "Only accessed when you choose a camera/mic recording mode",
+      "Only accessed when you choose a camera or mic recording mode",
       "Data processed locally, never sent anywhere",
     ],
   },
   {
-    icon: "📌",
-    title: "Floating Controls",
+    title: "Floating controls",
     bullets: [
       "Pause, resume, and stop buttons shown during recording",
-      "Purely functional — no page content is inspected or stored",
+      "Purely functional: no page content is inspected or stored",
     ],
   },
   {
-    icon: "🍪",
-    title: "Cookies & Analytics",
+    title: "Cookies and analytics",
     bullets: ["No cookies, no third-party analytics, no trackers"],
   },
   {
-    icon: "👶",
-    title: "Children's Privacy",
+    title: "Children's privacy",
     bullets: ["No personal data knowingly collected from anyone"],
   },
   {
-    icon: "📋",
-    title: "Policy Changes",
+    title: "Policy changes",
     bullets: ["Updated when the extension materially changes"],
   },
   {
-    icon: "✉️",
     title: "Contact",
     bullets: ["Reach out at moayaan.com or moayaan.eth@gmail.com"],
   },
 ];
 
-const downloaderSections: Section[] = [
-  {
-    icon: "🔒",
-    title: "Core Privacy Principle",
-    bullets: [
-      "One-click media downloader for Twitter/X and Reddit",
-      "Completely client-side — no data ever leaves your browser",
-      "No servers, no API keys, no signup, no telemetry",
-      "Download button only appears on posts with downloadable media",
-    ],
-    footer: "Source: github.com/moayaan1911/loomless-downloader",
-  },
-  {
-    icon: "🔑",
-    title: "Permissions",
-    bullets: [
-      "downloads — save images and videos directly to your device",
-      "storage — cache extracted video URLs and your preferences locally",
-      "Host access (twitter.com, x.com, reddit.com) — detect posts and extract media URLs from page content",
-    ],
-  },
-  {
-    icon: "⬇️",
-    title: "How Downloads Work",
-    bullets: [
-      "Click the download button on any tweet or post with media",
-      "Files download directly from the source platform's CDN to your device",
-      "No intermediate server — pure browser-to-source transfer",
-      "Files saved with meaningful names from post content",
-    ],
-  },
-  {
-    icon: "🚫",
-    title: "What We Don't Collect",
-    bullets: [
-      "No personal data, browsing history, or download history",
-      "No analytics, crash reporting, or telemetry of any kind",
-      "No communication with external servers besides source platforms",
-    ],
-  },
-  {
-    icon: "👶",
-    title: "Children's Privacy",
-    bullets: ["No personal data knowingly collected from anyone"],
-  },
-  {
-    icon: "📋",
-    title: "Policy Changes",
-    bullets: ["Updated when the extension materially changes"],
-  },
-  {
-    icon: "✉️",
-    title: "Contact",
-    bullets: ["Reach out at moayaan.com or moayaan.eth@gmail.com"],
-  },
-];
-
-export default function PrivacyPolicyPage() {
-  const [tab, setTab] = useState<"studio" | "downloader">("studio");
-  const sections = tab === "studio" ? studioSections : downloaderSections;
-
+function PolicyBlock({ heading, sections }: { heading: string; sections: Section[] }) {
   return (
-    <main className="page-shell py-10 sm:py-14">
-      <Link href="/" className="section-label mb-8 inline-block">
-        &larr; Back home
-      </Link>
-
-      <div className="flex flex-col items-center text-center">
-        <Image
-          src="/loomless-icon.png"
-          alt="LoomLess"
-          width={52}
-          height={52}
-          className="rounded-[1.1rem] shadow-[0_10px_24px_rgba(110,92,219,0.2)]"
-        />
-        <h1 className="mt-4 font-display text-3xl text-[var(--fg)] sm:text-4xl">
-          Privacy Policy
-        </h1>
-        <p className="mt-1.5 text-sm text-[var(--muted)]">
-          Last Updated: May 6, 2026
-        </p>
-
-        <div className="mt-8 inline-flex rounded-full border border-[var(--line)] bg-[var(--bg-2)] p-1.5">
-          <button
-            type="button"
-            onClick={() => setTab("studio")}
-            className={`cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold transition-all ${
-              tab === "studio"
-                ? "bg-[var(--primary)] text-white shadow-[0_8px_24px_rgba(110,92,219,0.32)]"
-                : "text-[var(--muted)] hover:text-[var(--fg)]"
-            }`}
-          >
-            LoomLess Studio
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("downloader")}
-            className={`cursor-pointer rounded-full px-6 py-2.5 text-sm font-semibold transition-all ${
-              tab === "downloader"
-                ? "bg-[var(--primary)] text-white shadow-[0_8px_24px_rgba(110,92,219,0.32)]"
-                : "text-[var(--muted)] hover:text-[var(--fg)]"
-            }`}
-          >
-            LoomLess Downloader
-          </button>
+    <section className="band-tight">
+      <div className="shell">
+        <h2 className="display-md">{heading}</h2>
+        <div style={{ marginTop: "2.2rem", display: "grid", gap: "2rem" }}>
+          {sections.map((section) => (
+            <div key={section.title}>
+              <h3 style={{ fontSize: "1.12rem", letterSpacing: "-0.02em" }}>{section.title}</h3>
+              <ul className="spec-list" style={{ marginTop: "0.9rem" }}>
+                {section.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+              {section.footer ? (
+                <p className="small-note" style={{ marginTop: "0.6rem" }}>
+                  {section.footer}
+                </p>
+              ) : null}
+            </div>
+          ))}
         </div>
       </div>
+    </section>
+  );
+}
 
-      <hr className="section-divider my-8" />
+export default function PrivacyPolicyPage() {
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${siteUrl()}/loomless-studio-privacy-policy#page`,
+        url: absolute("/loomless-studio-privacy-policy"),
+        name: "LoomLess privacy policy",
+        description:
+          "Privacy policy covering LoomLess Studio: no accounts, no uploads, no analytics.",
+        isPartOf: { "@id": `${siteUrl()}/#website` },
+        dateModified: "2026-05-06",
+        publisher: { "@id": `${siteUrl()}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${siteUrl()}/loomless-studio-privacy-policy#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl() },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Privacy policy",
+            item: absolute("/loomless-studio-privacy-policy"),
+          },
+        ],
+      },
+    ],
+  };
 
-      <div className="mx-auto max-w-2xl">
-        {sections.map((section) => (
-          <div key={section.title} className="mt-8 first:mt-0">
-            <h2 className="flex items-center gap-2.5 font-display text-lg text-[var(--fg)] sm:text-xl">
-              <span className="text-base">{section.icon}</span>
-              {section.title}
-            </h2>
-            <ul className="mt-2 space-y-1.5 pl-8 text-sm leading-6 text-[var(--muted)]">
-              {section.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-            {section.footer ? (
-              <p className="mt-2 pl-8 text-xs text-[var(--muted)] italic">
-                {section.footer}
-              </p>
-            ) : null}
-          </div>
-        ))}
+  return (
+    <main>
+      <JsonLd data={graph} />
+
+      <section className="band">
+        <div className="shell">
+          <span className="eyebrow">Privacy policy</span>
+          <h1 className="display-lg" style={{ marginTop: "1.2rem", maxWidth: "24ch" }}>
+            Nothing is collected, so there is nothing to leak.
+          </h1>
+          <p className="lede" style={{ marginTop: "1.4rem" }}>
+            This policy covers the LoomLess Studio extension. Last updated 6 May
+            2026.
+          </p>
+        </div>
+      </section>
+
+      <div className="shell">
+        <hr className="section-divider" />
       </div>
 
-      <hr className="section-divider my-10" />
+      <PolicyBlock heading="LoomLess Studio" sections={STUDIO} />
 
-      <footer className="flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--muted)]">
-        <p>LoomLess. Built by moayaan.eth.</p>
-        <Link href="/" className="text-link">Back home</Link>
-      </footer>
+      <section className="band">
+        <div className="shell">
+          <p className="lede">
+            Questions about any of this go to{" "}
+            <Link href={LINKS.author} className="text-link" target="_blank" rel="noopener noreferrer">
+              moayaan.com
+            </Link>
+            , and the code that backs every claim is in the{" "}
+            <Link href={LINKS.repo} className="text-link" target="_blank" rel="noopener noreferrer">
+              public repository
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
