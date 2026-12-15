@@ -308,7 +308,6 @@ loomless/
 | ✅ | Editor: trim, crop, 0.5x to 2x speed |
 | ✅ | WebM and MP4 export, all local |
 | ✅ | Privacy-first landing page with FAQ and policy |
-| ⚠️ | macOS desktop app (legacy, no longer maintained) |
 | 🚧 | Keyboard shortcuts for start, pause and stop |
 | 🚧 | GIF export for short clips |
 | 🚧 | Firefox build |
